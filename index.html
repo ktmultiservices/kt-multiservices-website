@@ -73,9 +73,19 @@
         mask-image: linear-gradient(90deg, transparent 0%, black 16%, black 100%);
       }
 
+      .hero-overlay {
+        background: linear-gradient(90deg, #061a35 0%, rgba(6, 26, 53, 0.94) 38%, rgba(6, 26, 53, 0.45) 100%);
+      }
+
       @media (max-width: 900px) {
         .hero-image {
           mask-image: linear-gradient(0deg, transparent 0%, black 18%, black 100%);
+        }
+
+        .hero-overlay {
+          background:
+            linear-gradient(180deg, rgba(6, 26, 53, 0.52) 0%, rgba(6, 26, 53, 0.34) 42%, rgba(6, 26, 53, 0.72) 100%),
+            linear-gradient(90deg, rgba(6, 26, 53, 0.72) 0%, rgba(6, 26, 53, 0.22) 100%);
         }
       }
     </style>
@@ -404,9 +414,9 @@
             <img
               src="./assets/kt-portrait.png"
               alt={t.portraitAlt}
-              className="hero-image absolute inset-y-20 right-0 h-[calc(100%-5rem)] w-full object-cover object-[center_18%] opacity-50 lg:w-[58%] lg:opacity-95"
+              className="hero-image absolute inset-y-20 right-0 h-[calc(100%-5rem)] w-full object-cover object-[55%_center] opacity-80 lg:w-[58%] lg:object-[center_18%] lg:opacity-95"
             />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,#061a35_0%,rgba(6,26,53,.94)_38%,rgba(6,26,53,.45)_100%)]"></div>
+            <div className="hero-overlay absolute inset-0"></div>
 
             <div className="relative mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl items-center px-5 py-16 sm:px-8">
               <div className="max-w-2xl reveal">
