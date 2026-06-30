@@ -5,6 +5,8 @@ This is a responsive React and Tailwind CSS single-page website for KT Multiserv
 ## Files
 
 - `index.html`: React app, Tailwind styling, SEO metadata, schema, forms, animation logic, and WhatsApp button.
+- `api/contact.js`: Vercel serverless endpoint that sends form submissions through Resend.
+- `.env.example`: Required email delivery environment variables.
 - `assets/kt-hero.png`: Generated professional hero image used on the home page.
 - `robots.txt` and `sitemap.xml`: Basic SEO crawler support.
 
@@ -17,4 +19,12 @@ Update these placeholders in `index.html`:
 - WhatsApp number: `17178472750`
 - Website URL: `https://www.ktmultiservices.com/`
 
-The contact and appointment forms currently show an on-page confirmation. Connect them to your preferred form backend, CRM, or email service before publishing.
+## Contact Form Email Delivery
+
+The contact and appointment forms post to `/api/contact`. The API validates the required fields, sends the message through Resend, and only returns success after Resend accepts the email.
+
+Set these environment variables in Vercel:
+
+- `RESEND_API_KEY`: Your Resend API key.
+- `CONTACT_TO_EMAIL`: `ktmulti19@gmail.com`
+- `RESEND_FROM_EMAIL`: A verified sender in Resend. Use `KT Multiservices <onboarding@resend.dev>` for initial testing, then replace it with a verified domain email such as `KT Multiservices <info@yourdomain.com>`.

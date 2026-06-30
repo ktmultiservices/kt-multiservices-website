@@ -188,7 +188,9 @@
             subject: "Subject",
             message: "How can we help?",
             sendMessage: "Send Message",
-            received: "Request received"
+            sending: "Sending...",
+            received: "Request sent successfully.",
+            error: "We could not send your request. Please try again or contact us directly."
           },
           contactEyebrow: "Contact",
           contactTitle: "Let us know how we can help.",
@@ -273,7 +275,9 @@
             subject: "Asunto",
             message: "¿Cómo podemos ayudarle?",
             sendMessage: "Enviar Mensaje",
-            received: "Solicitud recibida"
+            sending: "Enviando...",
+            received: "Solicitud enviada correctamente.",
+            error: "No pudimos enviar su solicitud. Intente nuevamente o contáctenos directamente."
           },
           contactEyebrow: "Contacto",
           contactTitle: "Díganos cómo podemos ayudarle.",
@@ -484,6 +488,9 @@
       }
 
       function Appointment({ t }) {
+        const [status, setStatus] = useState({ type: "idle", message: "" });
+        const isSending = status.type === "sending";
+
         return (
           <section id="appointments" className="bg-navy py-24 text-white">
             <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
@@ -495,36 +502,43 @@
                 </p>
               </div>
 
-              <form className="reveal grid gap-4 rounded-md border border-white/10 bg-white p-6 text-ink shadow-glow" onSubmit={(event) => handleFormSubmit(event, t)}>
+              <form className="reveal grid gap-4 rounded-md border border-white/10 bg-white p-6 text-ink shadow-glow" onSubmit={(event) => handleFormSubmit(event, t, setStatus, "Appointment request")}>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="grid gap-2 text-sm font-bold">
                     {t.form.fullName}
-                    <input required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="name" placeholder={t.form.namePlaceholder} />
+                    <input required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="fullName" placeholder={t.form.namePlaceholder} disabled={isSending} />
                   </label>
                   <label className="grid gap-2 text-sm font-bold">
-                    {t.form.phone}
-                    <input required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="phone" placeholder={t.form.phonePlaceholder} />
+                    {t.form.email}
+                    <input required type="email" className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="email" placeholder={t.form.email} disabled={isSending} />
                   </label>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="grid gap-2 text-sm font-bold">
+                    {t.form.phone}
+                    <input required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="phone" placeholder={t.form.phonePlaceholder} disabled={isSending} />
+                  </label>
+                  <label className="grid gap-2 text-sm font-bold">
                     {t.form.service}
-                    <select required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="service">
+                    <select required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="service" disabled={isSending}>
                       <option value="">{t.form.selectService}</option>
                       {t.services.map((service) => <option key={service.title}>{service.title}</option>)}
                     </select>
                   </label>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
                   <label className="grid gap-2 text-sm font-bold">
                     {t.form.preferredDate}
-                    <input required type="date" className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="date" />
+                    <input required type="date" className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="preferredDate" disabled={isSending} />
                   </label>
                 </div>
                 <label className="grid gap-2 text-sm font-bold">
                   {t.form.notes}
-                  <textarea className="min-h-28 rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="notes" placeholder={t.form.notesPlaceholder}></textarea>
+                  <textarea required className="min-h-28 rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="message" placeholder={t.form.notesPlaceholder} disabled={isSending}></textarea>
                 </label>
-                <button className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-4 font-black text-navy transition hover:bg-navy hover:text-white" type="submit">
-                  <Icon name="Send" /> {t.form.requestAppointment}
+                <FormStatus status={status} />
+                <button className="inline-flex items-center justify-center gap-2 rounded-md bg-gold px-6 py-4 font-black text-navy transition hover:bg-navy hover:text-white disabled:cursor-not-allowed disabled:opacity-70" type="submit" disabled={isSending}>
+                  <Icon name="Send" /> {isSending ? t.form.sending : t.form.requestAppointment}
                 </button>
               </form>
             </div>
@@ -533,6 +547,9 @@
       }
 
       function Contact({ t }) {
+        const [status, setStatus] = useState({ type: "idle", message: "" });
+        const isSending = status.type === "sending";
+
         return (
           <section id="contact" className="bg-white py-24">
             <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.95fr_1.05fr]">
@@ -555,16 +572,22 @@
                 </div>
               </div>
 
-              <form className="reveal grid gap-4 rounded-md border border-slate-200 bg-slate-50 p-6 shadow-sm" onSubmit={(event) => handleFormSubmit(event, t)}>
+              <form className="reveal grid gap-4 rounded-md border border-slate-200 bg-slate-50 p-6 shadow-sm" onSubmit={(event) => handleFormSubmit(event, t, setStatus, "Contact form")}>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <input required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="firstName" placeholder={t.form.firstName} />
-                  <input required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="lastName" placeholder={t.form.lastName} />
+                  <input required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="fullName" placeholder={t.form.fullName} disabled={isSending} />
+                  <input required type="email" className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="email" placeholder={t.form.email} disabled={isSending} />
                 </div>
-                <input required type="email" className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="email" placeholder={t.form.email} />
-                <input className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="subject" placeholder={t.form.subject} />
-                <textarea required className="min-h-36 rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="message" placeholder={t.form.message}></textarea>
-                <button className="inline-flex items-center justify-center gap-2 rounded-md bg-navy px-6 py-4 font-black text-white transition hover:bg-gold hover:text-navy" type="submit">
-                  <Icon name="MessageSquareText" /> {t.form.sendMessage}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <input required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="phone" placeholder={t.form.phonePlaceholder} disabled={isSending} />
+                  <select required className="rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="service" disabled={isSending}>
+                    <option value="">{t.form.selectService}</option>
+                    {t.services.map((service) => <option key={service.title}>{service.title}</option>)}
+                  </select>
+                </div>
+                <textarea required className="min-h-36 rounded-md border border-slate-300 px-4 py-3 outline-none focus:border-gold" name="message" placeholder={t.form.message} disabled={isSending}></textarea>
+                <FormStatus status={status} />
+                <button className="inline-flex items-center justify-center gap-2 rounded-md bg-navy px-6 py-4 font-black text-white transition hover:bg-gold hover:text-navy disabled:cursor-not-allowed disabled:opacity-70" type="submit" disabled={isSending}>
+                  <Icon name="MessageSquareText" /> {isSending ? t.form.sending : t.form.sendMessage}
                 </button>
               </form>
             </div>
@@ -602,17 +625,48 @@
         );
       }
 
-      function handleFormSubmit(event, t) {
+      function FormStatus({ status }) {
+        if (!status.message) return null;
+
+        const className = status.type === "success"
+          ? "rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800"
+          : "rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-800";
+
+        return (
+          <p className={className} role="status" aria-live="polite">
+            {status.message}
+          </p>
+        );
+      }
+
+      async function handleFormSubmit(event, t, setStatus, formType) {
         event.preventDefault();
-        const button = event.currentTarget.querySelector("button[type='submit']");
-        const originalText = button.innerHTML;
-        button.innerHTML = t.form.received;
-        button.disabled = true;
-        setTimeout(() => {
-          button.innerHTML = originalText;
-          button.disabled = false;
-          event.currentTarget.reset();
-        }, 1800);
+        const form = event.currentTarget;
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+        payload.formType = formType;
+
+        setStatus({ type: "sending", message: t.form.sending });
+
+        try {
+          const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json().catch(() => ({}));
+
+          if (!response.ok || !result.ok) {
+            throw new Error(result.error || t.form.error);
+          }
+
+          setStatus({ type: "success", message: t.form.received });
+          form.reset();
+        } catch (error) {
+          setStatus({ type: "error", message: error.message || t.form.error });
+        }
       }
 
       function App() {
